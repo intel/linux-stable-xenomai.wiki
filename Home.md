@@ -44,7 +44,7 @@ Create an 'out' directory to save the temporary build result, then start the bui
   ```
 If the build is successful, those below files will be generated under '../' directory.
 
-![build](../images/build.jpg)
+![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/build.jpg)
 
 ## 5. Kernal Install
 Install those new kernel packages in the target board. Add the dedicated value of kernel command line to GRUB_CMDLINE_LINUX="" in '/etc/default/grub' file. Then update the grub configuration and reboot the system.
@@ -119,4 +119,4 @@ Open a new teminal, ./run_stressapptest.sh
 Open a new teminal,  sudo ./run_latency.sh  
 If meet error(operation not permitted),  sudo ./turnoff_rt-group-sched.sh  then sudo ./run_latency.sh  
 
-
+***
