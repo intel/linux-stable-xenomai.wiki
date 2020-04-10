@@ -47,9 +47,7 @@ If the build is successful, those below files will be generated under '../' dire
 ![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/build.jpg)
 
 ## 5. Kernal Install
-Install those new kernel packages in the target board. Add the dedicated value of kernel command line to GRUB_CMDLINE_LINUX="" in '/etc/default/grub' file. Then update the grub configuration and reboot the system.
-
-[value of kernel-cmdline](tools/kernel-cmdline.txt)
+Install those new kernel packages on the target board. Set new value to GRUB_CMDLINE_LINUX="[value of kernel-cmdline](tools/kernel-cmdline.txt)" in '/etc/default/grub' file. Then update the grub configuration and reboot the system.
 
   ```
   sudo dpkg -i linux-image-4.19.59-xenomai+_3.1_amd64.deb
@@ -114,9 +112,9 @@ Make them executable using 'chmod +x'.
   ```
 
 Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.  
-Open a new teminal, ./run_glmark2.sh  
-Open a new teminal, ./run_stressapptest.sh  
-Open a new teminal,  sudo ./run_latency.sh  
-If meet error(operation not permitted),  sudo ./turnoff_rt-group-sched.sh  then sudo ./run_latency.sh  
+Open a new teminal, execute './run_glmark2.sh'  
+Open a new teminal, execute './run_stressapptest.sh'  
+Open a new teminal, execute 'sudo ./run_latency.sh'  
+If meet error(operation not permitted), execute 'sudo ./turnoff_rt-group-sched.sh'  then 'sudo ./run_latency.sh'  
 
 ***
