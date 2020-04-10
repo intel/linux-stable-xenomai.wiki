@@ -109,7 +109,9 @@ Download those below script files and copy them to '/opt/' folder.
 
 Make them executable using 'chmod +x'.
 
-`chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh`
+  ```
+  chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh
+  ```
 
 Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.  
 Open a new teminal, ./run_glmark2.sh  
