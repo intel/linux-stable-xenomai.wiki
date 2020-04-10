@@ -1,0 +1,31 @@
+*) install Ubuntu 18.04
+
+*) sudo cp work/ /opt
+
+*) sudo dpkg -i linux-image-4.19.59-xenomai+_3.1-rc3_amd64.deb
+
+*) sudo nano /etc/default/grub 
+
+add kernel-cmdline to GRUB_CMDLINE_LINUX=""
+
+*) sudo update-grub
+
+*) reboot
+
+*) sudo cp xenomai-3.1.tgz /opt
+   sudo tar xvf xenomai-3.1
+
+*) sudo dpkg -i libpng12-0_1.2.54-1ubuntu1_amd64.deb
+sudo dpkg -i glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb
+sudo dpkg -i glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb
+sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
+
+*)chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh
+
+*) update mem_size in run_stressapptest.sh, 50% of memory size on your board; 
+
+*) open a new teminal, ./run_glmark2.sh
+*) open a new teminal, ./run_stressapptest.sh
+*) open a new teminal,  sudo ./run_latency.sh
+  if meet error(operation not permitted),  sudo ./turnoff_rt-group-sched.sh  then sudo ./run_latency.sh
+
