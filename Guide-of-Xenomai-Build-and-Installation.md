@@ -10,7 +10,7 @@
 ***
 
 ## 1. Overview
-This Wiki will tell you how to set up an environment to do the performance test on xenomai.
+This Wiki descript how to set up an environment to test the performance on xenomai.
 
 ## 2. Enviroment Setup
 Install Ubuntu Desktop 18.04
