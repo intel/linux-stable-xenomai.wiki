@@ -122,9 +122,9 @@ Make them executable using 'chmod +x' and checking the kernel version before run
   uname -a
   ```
 Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.  
-Open a new terminal, execute './run_glmark2.sh'  
-Open a new terminal, execute './run_stressapptest.sh'  
-Open a new terminal, execute 'sudo ./run_latency.sh'  
-If meet error(operation not permitted), execute 'sudo ./turnoff_rt-group-sched.sh'  then 'sudo ./run_latency.sh'  
+Open a new terminal, execute `./run_glmark2.sh`  
+Open a new terminal, execute `./run_stressapptest.sh`  
+Open a new terminal, execute `sudo ./run_latency.sh`  
+If meet error(operation not permitted), execute `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
 
 ***
