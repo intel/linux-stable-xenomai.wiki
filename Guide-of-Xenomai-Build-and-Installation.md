@@ -90,7 +90,6 @@ The program 'glmark2' and 'stressapptest' are used as background tasks when xeno
   sudo apt-get install glmark2
   sudo apt-get install stressapptest
   ```
-
 Copy those below packages to the target board manually and install them by 'dpkg' is also a valid option to install the program 'glmark2'，'stressapptest' and 'latency'.
 
 [xenomai-3.1.tgz](tools/xenomai-3.1.tgz)  
@@ -116,16 +115,16 @@ Download those below script files and copy them to '/opt/' folder.
   [run_stressapptest.sh](tools/run_stressapptest.sh)  [stressapptest](tools/stressapptest)
   [turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
 
-Make them executable using 'chmod +x'.
+Make them executable using 'chmod +x' and checking the kernel version before running test case.
 
   ```
   chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh
+  uname -a
   ```
-
 Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.  
-Open a new teminal, execute './run_glmark2.sh'  
-Open a new teminal, execute './run_stressapptest.sh'  
-Open a new teminal, execute 'sudo ./run_latency.sh'  
+Open a new terminal, execute './run_glmark2.sh'  
+Open a new terminal, execute './run_stressapptest.sh'  
+Open a new terminal, execute 'sudo ./run_latency.sh'  
 If meet error(operation not permitted), execute 'sudo ./turnoff_rt-group-sched.sh'  then 'sudo ./run_latency.sh'  
 
 ***
