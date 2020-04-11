@@ -67,6 +67,8 @@ Select the right kernel version after reboot the system.
   ```
   reboot
   ```
+![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/reboot.jpg)
+
 ## 6. Tools Install
 Download 'xenomai-3.1.tar.bz2' package from xenomai.org and install it with the below steps. The program 'latency' will be generated in '/opt/xenomai-3.1/bin' folder and used to evaluate the xenomai latency.
 
