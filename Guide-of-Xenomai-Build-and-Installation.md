@@ -1,0 +1,120 @@
+# Contents
+* [1 Overview](##1-overview)
+* [2 Enviroment Setup](#2-enviroment-setup)
+* [3 SourceCode Download](#3-sourcecode-download)
+* [4 Package Build](#4-package-build)
+* [5 Kernal Install](#5-kernal-install)
+* [6 Tools Install](#6-tools-install)
+* [7 Testing Run](#7-testing-run)
+
+***
+
+## 1. Overview
+This Wiki descript how to set up an environment to test the performance on xenomai.
+
+## 2. Enviroment Setup
+Install Ubuntu Desktop 18.04
+  [https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop](https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop)
+
+Source code download and package building depend on the following tools and libraries.
+
+  ```
+  sudo apt-get update
+  sudo apt-get install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
+  ```
+
+## 3. SourceCode Download
+Get the xenomai source code from the github.
+  [https://github.com/intel/linux-stable-xenomai](https://github.com/intel/linux-stable-xenomai)
+  
+  ```
+  git clone https://github.com/intel/linux-stable-xenomai
+  cd linux-stable-xenomai
+  git checkout F/4.19.59/base/ipipe/xenomai_3.1
+  ```
+
+## 4. Package Build
+Create an 'out' directory to save the temporary build result, then start the build procedure.
+
+  ```
+  mkdir ../out
+  cp arch/x86/configs/xenomai_test_defconfig ../out/.config
+  make O=../out oldconfig
+  make bindeb-pkg O=../out KDEB_PKGVERSION=3.1 -j$(nproc --all)
+  ```
+If the build is successful, those below files will be generated under '../' directory.
+
+![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/build.jpg)
+
+## 5. Kernal Install
+Install those new kernel packages on the target board. Set new value to GRUB_CMDLINE_LINUX="[value of kernel-cmdline](tools/kernel-cmdline.txt)" in '/etc/default/grub' file. Then update the grub configuration and reboot the system.
+
+  ```
+  sudo dpkg -i linux-image-4.19.59-xenomai+_3.1_amd64.deb
+  sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
+  sudo dpkg -i linux-libc-dev_3.1_amd64.deb
+  sudo nano /etc/default/grub
+  sudo update-grub
+  reboot
+  ```
+
+## 6. Tools Install
+Download 'xenomai-3.1.tar.bz2' package from xenomai.org and install it with the below steps. The program 'latency' will be generated in '/opt/xenomai-3.1/bin' folder and used to evaluate the xenomai latency.
+
+  ```
+  wget https://xenomai.org/downloads/xenomai/stable/xenomai-3.1.tar.bz2
+  tar xvf xenomai-3.1.tar.bz2 
+  cd xenomai-3.1
+  ./configure –prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared 
+  sudo make install
+  sudo /opt/xenomai-3.1/bin/latency   ### successfully run means installation good!
+  ```
+Note: if "latency" program failed to run under root, please close group rt schedule policy use:
+
+  `sysctl -w kernel.sched_rt_runtime_us=-1`
+
+The program 'glmark2' and 'stressapptest' are used as background tasks when xenomai latency testing. You can install 'glmark2' and 'stressapptest' directly by 'apt-get' if the board is online. 
+
+  ```
+  sudo apt-get install glmark2
+  sudo apt-get install stressapptest
+  ```
+
+Copy those below packages to the target board manually and install them by 'dpkg' is also a valid option to install the program 'glmark2'，'stressapptest' and 'latency'.
+
+[xenomai-3.1.tgz](tools/xenomai-3.1.tgz)  
+[libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
+[glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb](tools/install/glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb)  
+[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
+[msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
+
+  ```
+  sudo cp xenomai-3.1.tgz /opt
+  sudo tar xvf xenomai-3.1
+
+  sudo dpkg -i libpng12-0_1.2.54-1ubuntu1_amd64.deb
+  sudo dpkg -i glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb
+  sudo dpkg -i glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb
+  sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
+  ```
+
+## 7. Testing Run
+Download those below script files and copy them to '/opt/' folder.
+
+  [run_glmark2.sh](tools/run_glmark2.sh)  [run_latency.sh](tools/run_latency.sh)
+  [run_stressapptest.sh](tools/run_stressapptest.sh)  [stressapptest](tools/stressapptest)
+  [turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
+
+Make them executable using 'chmod +x'.
+
+  ```
+  chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh
+  ```
+
+Update the value of 'mem_size' in 'run_stressapptest.sh' to 50% of memory size on your board.  
+Open a new teminal, execute './run_glmark2.sh'  
+Open a new teminal, execute './run_stressapptest.sh'  
+Open a new teminal, execute 'sudo ./run_latency.sh'  
+If meet error(operation not permitted), execute 'sudo ./turnoff_rt-group-sched.sh'  then 'sudo ./run_latency.sh'  
+
+***
