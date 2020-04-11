@@ -54,15 +54,19 @@ Install those new kernel packages on the target board.
   sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
   sudo dpkg -i linux-libc-dev_3.1_amd64.deb
   ```
-Set new value to GRUB_CMDLINE_LINUX="[value of kernel-cmdline](tools/kernel-cmdline.txt)" in '/etc/default/grub' file. Then update the grub configuration and reboot the system.
+Set new value to GRUB_CMDLINE_LINUX="[value of kernel-cmdline](tools/kernel-cmdline.txt)" in '/etc/default/grub' file. Then update the grub configuration.
 
   ```
   sudo nano /etc/default/grub
   sudo update-grub
-  reboot
   ```
 ![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/cmdline.jpg)
 
+Select the right kernel version after reboot the system.
+
+  ```
+  reboot
+  ```
 ## 6. Tools Install
 Download 'xenomai-3.1.tar.bz2' package from xenomai.org and install it with the below steps. The program 'latency' will be generated in '/opt/xenomai-3.1/bin' folder and used to evaluate the xenomai latency.
 
