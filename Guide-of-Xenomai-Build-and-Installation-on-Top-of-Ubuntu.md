@@ -5,7 +5,8 @@
 * [4 Package Build](#4-package-build)
 * [5 Kernal Install](#5-kernal-install)
 * [6 Tools Install](#6-tools-install)
-* [7 Testing Run](#7-testing-run)
+* [7 BIOS Tune](#7-bios-tune)
+* [8 Testing Run](#8-testing-run)
 
 ***
 
@@ -54,7 +55,7 @@ Install those new kernel packages on the target board.
   sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
   sudo dpkg -i linux-libc-dev_3.1_amd64.deb
   ```
-Set new value to GRUB_CMDLINE_LINUX="[value of kernel-cmdline](tools/kernel-cmdline.txt)" in '/etc/default/grub' file. Then update the grub configuration.
+Set new value to GRUB_CMDLINE_LINUX="[value of kernel-cmdline](tools/kernel-cmdline.txt)" in '/etc/default/grub' file. Then update the grub configuration. In this case, cpu1 is isolated for the following latency testing. 'isolcpus=1' is added in the CMDLINE. Accordingly, in the following "run_latency.sh" script file, the cpu1 is specified to the 'latency' program by 'taskset' command.
 
   ```
   sudo nano /etc/default/grub
@@ -90,25 +91,29 @@ The program 'glmark2' and 'stressapptest' are used as background tasks when xeno
   sudo apt-get install glmark2
   sudo apt-get install stressapptest
   ```
-Copy those below packages to the target board manually and install them by 'dpkg' is also a valid option to install the program 'glmark2'，'stressapptest' and 'latency'.
+Copy those below packages to the target board manually and install them by 'dpkg' is also a valid option to install the program 'glmark2' and 'stressapptest'.
 
-[xenomai-3.1.tgz](tools/xenomai-3.1.tgz)  
 [libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
 [glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb](tools/install/glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb)  
 [glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
 [msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
 
   ```
-  sudo cp xenomai-3.1.tgz /opt
-  sudo tar xvf xenomai-3.1
-
   sudo dpkg -i libpng12-0_1.2.54-1ubuntu1_amd64.deb
   sudo dpkg -i glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb
   sudo dpkg -i glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb
   sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
   ```
 
-## 7. Testing Run
+## 7. BIOS Tune
+Most Industry PC on the market cannot pass basic real-time benchmarks. Therefore, checking the BIOS configuration for the real-time profile is needed before your testing. Here are some recommendations (including but not limited):
+* Disable any sleep & power saving;
+* Disable Hyperthreading;
+* Disable lower CPU power states (C states);
+* Let memory & internal bus matrix running high, especial [SA GV];
+* Reduce graphics frequency to minimum (100Hhz) if possible;
+
+## 8. Testing Run
 Download those below script files and copy them to '/opt/' folder.
 
   [run_glmark2.sh](tools/run_glmark2.sh)  [run_latency.sh](tools/run_latency.sh)
