@@ -78,13 +78,13 @@ Download 'xenomai-3.1.tar.bz2' package from xenomai.org and install it with the 
   wget https://xenomai.org/downloads/xenomai/stable/xenomai-3.1.tar.bz2
   tar xvf xenomai-3.1.tar.bz2 
   cd xenomai-3.1
-  ./configure –prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared 
+  ./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared 
   sudo make install
   sudo /opt/xenomai-3.1/bin/latency   ### successfully run means installation good!
   ```
 Note: if "latency" program failed to run under root, please close group rt schedule policy use:
 
-  `sysctl -w kernel.sched_rt_runtime_us=-1`
+  `sudo sysctl -w kernel.sched_rt_runtime_us=-1`
 
 The program 'glmark2' and 'stressapptest' are used as background tasks when xenomai latency testing. You can install 'glmark2' and 'stressapptest' directly by 'apt-get' if the board is online. 
 
