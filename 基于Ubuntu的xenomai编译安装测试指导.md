@@ -71,7 +71,7 @@
 ![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/reboot.jpg)
 
 ## 6. 测试工具安装
-从xenomai.org下载'xenomai-3.1.tar.bz2'压缩软件包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
+从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
 
   ```
   wget https://xenomai.org/downloads/xenomai/stable/xenomai-3.1.tar.bz2
