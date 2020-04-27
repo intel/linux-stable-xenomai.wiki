@@ -93,10 +93,10 @@ Note: if "latency" program failed to run under root, please close group rt sched
   ```
 如果测试板无法联网，从以下链接可获取相应的deb软件包，完成手动安装。
 
-[libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
-[glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb](tools/install/glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb)  
-[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
-[msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
+[libpng12-0_1.2.54-1ubuntu1_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
+[glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb)  
+[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
+[msr-tools_1.3-2build1_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/main/m/msr-tools/msr-tools_1.3-2build1_amd64.deb)
 
   ```
   sudo dpkg -i libpng12-0_1.2.54-1ubuntu1_amd64.deb
@@ -117,20 +117,17 @@ Note: if "latency" program failed to run under root, please close group rt sched
 下载以下运行脚本至目标板'/opt/'目录。
 
   [run_glmark2.sh](tools/run_glmark2.sh)  [run_latency.sh](tools/run_latency.sh)
-  [run_stressapptest.sh](tools/run_stressapptest.sh)  [stressapptest](tools/stressapptest)
   [turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
 
 使用'chmod +x'命令为这些脚本文件添加可执行属性。在运行脚本前运行'uname -a'确认内核版本。
 
   ```
-  chmod +x run_glmark2.sh run_latency.sh run_stressapptest.sh stressapptest turnoff_rt-group-sched.sh
+  chmod +x run_glmark2.sh run_latency.sh turnoff_rt-group-sched.sh
   uname -a
   ```
-更新脚本'run_stressapptest.sh'文件中的'mem_size'变量值为测试板实际内存大小的一半。
 
-Open a new terminal, execute `./run_glmark2.sh`  
-Open a new terminal, execute `./run_stressapptest.sh`  
-Open a new terminal, execute `sudo ./run_latency.sh`  
+新打开一个terminal窗口, 执行 `./run_glmark2.sh`  
+新打开一个terminal窗口, 执行 `sudo ./run_latency.sh`  
 If meet error(operation not permitted), execute `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
 
 ***
