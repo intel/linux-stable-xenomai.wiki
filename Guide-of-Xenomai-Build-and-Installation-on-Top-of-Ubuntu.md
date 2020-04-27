@@ -94,10 +94,10 @@ The program 'glmark2' and 'stressapptest' are used as background tasks when xeno
   ```
 Copy those below packages to the target board manually and install them by 'dpkg' is also a valid option to install the program 'glmark2' and 'stressapptest'.
 
-[libpng12-0_1.2.54-1ubuntu1_amd64.deb](tools/install/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
-[glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb](tools/install/glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb)  
-[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](tools/install/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
-[msr-tools_1.3-2build1_amd64.deb](tools/install/msr-tools_1.3-2build1_amd64.deb)
+[libpng12-0_1.2.54-1ubuntu1_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/main/libp/libpng/libpng12-0_1.2.54-1ubuntu1_amd64.deb)  
+[glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/glmark2-data_2014.03+git20150611.fa71af2d-0ubuntu2_all.deb)  
+[glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/universe/g/glmark2/glmark2_2014.03+git20150611.fa71af2d-0ubuntu2_amd64.deb)  
+[msr-tools_1.3-2build1_amd64.deb](http://archive.ubuntu.com/ubuntu/pool/main/m/msr-tools/msr-tools_1.3-2build1_amd64.deb)
 
   ```
   sudo dpkg -i libpng12-0_1.2.54-1ubuntu1_amd64.deb
