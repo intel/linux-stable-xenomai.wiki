@@ -133,7 +133,8 @@ Note: if "latency" program failed to run under root, please close group rt sched
 ## 8. 测试例运行
 下载以下运行脚本至目标板'/opt/'目录。
 
-  [run_glmark2.sh](tools/run_glmark2.sh)  [run_latency.sh](tools/run_latency.sh)
+  [run_glmark2.sh](tools/run_glmark2.sh) \
+  [run_latency.sh](tools/run_latency.sh) \
   [turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
 
 使用'chmod +x'命令为这些脚本文件添加可执行属性。在运行脚本前运行'uname -a'确认内核版本。
