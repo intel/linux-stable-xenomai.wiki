@@ -7,8 +7,8 @@
 * [6 测试工具安装](#6-测试工具安装)
 * [7 BIOS 调整](#7-BIOS-调整)
 * [8 测试例运行](#8-测试例运行)
-* [9 Further Read](#9-further-read)
-* [10 Support](#10-support)
+* [9 深入阅读](#9-深入阅读)
+* [10 支持](#10-支持)
 
 ***
 
@@ -148,17 +148,19 @@ Note: if "latency" program failed to run under root, please close group rt sched
 
 新打开一个terminal窗口, 执行 `./run_glmark2.sh`  
 新打开一个terminal窗口, 执行 `sudo ./run_latency.sh`  
-If meet error(operation not permitted), execute \
+如果遇到如下错误: \
+`operation not permitted`
+请执行 \
 `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
 
-## 9. Further Read
+## 9. 深入阅读
 
 [resource-director-technology](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/resource-director-technology.html) \
 [cache-allocation-technology (CAT)](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/cache-allocation-technology-white-paper.pdf) \
 [intel-cmt-cat](https://github.com/intel/intel-cmt-cat) 
 
-## 10. Support
+## 10. 支持
 
-Pls fill issue or send email to Xenomai maillist: xenomai@xenomai.org if any question rise, thanks.
+如果有任何问题, 请提交issue, 或者发邮件至Xenomai邮件列表: xenomai@xenomai.org, 谢谢!
 
 ***
