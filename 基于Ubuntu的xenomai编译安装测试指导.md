@@ -79,7 +79,7 @@ $sudo su
 * 关闭 GRUB_TIMEOUT_STYLE选项 
 * GRUB_TIMEOUT值更为10，代表等待10秒钟 
 
-不要忘记运行update-grub配置更新，使新GRUB_CMDLINE_LINUX生效。\n
+不要忘记运行update-grub配置更新，使新GRUB_CMDLINE_LINUX生效。\
 在本例中，cpu1将被配置为隔离态，保留给后续的时延测试程序专用。'isolcpus=1' 被添加到了GRUB_CMDLINE_LINUX里。相应的在后续"run_latency.sh"的脚本内，'taskset'命令指定了时延测试程序运行于cpu1.
 
   ```
@@ -135,19 +135,19 @@ Note: if "latency" program failed to run under root, please close group rt sched
   ```
 
 ## 7. BIOS 调整
-对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置。总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行。在此基础上，如下选型要额外注意:
+对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置。总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行。在此基础上，如下选项要额外注意:
 
-* 关闭超线程：
-<div align=center><img width="400" height="150" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/HyperThreading.jpg">
+关闭超线程：
+<div align=center><img width="200" height="80" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/HyperThreading.jpg">
 <div align=left>
-* 关闭CPU电源状态管理 (C states)：
-<div align=center><img width="400" height="150" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/C-States.jpg">
+关闭CPU电源状态管理 (C states)：
+<div align=center><img width="200" height="80" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/C-States.jpg">
 <div align=left>
-* 让内部总线以最高频率运行 [SA GV]：
-<div align=center><img width="400" height="350" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/SA-GV.jpg">
+让内部总线以最高频率运行 [SA GV]：
+<div align=center><img width="200" height="100" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/SA-GV.jpg">
 <div align=left>
-* 如果可能，降低GPU频率至最低(100Hhz)：
-<div align=center><img width="400" height="150" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/GT-Freq.jpg">
+如果可能，降低GPU频率至最低(100Hhz)：
+<div align=center><img width="200" height="80" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/GT-Freq.jpg">
 <div align=left>
 
 ## 8. 测试例运行
