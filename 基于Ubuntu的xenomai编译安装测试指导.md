@@ -74,10 +74,11 @@ $sudo su
   sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
   sudo dpkg -i linux-libc-dev_3.1_amd64.deb
   ```
-更新'/etc/default/grub'文件 \
-* GRUB_CMDLINE_LINUX值更新为"[value of kernel-cmdline](tools/kernel-cmdline.txt)" \
-* 关闭 GRUB_TIMEOUT_STYLE选项 \
-* GRUB_TIMEOUT值更为10，代表等待10秒钟 \
+更新'/etc/default/grub'文件 
+* GRUB_CMDLINE_LINUX值更新为"[value of kernel-cmdline](tools/kernel-cmdline.txt)" 
+* 关闭 GRUB_TIMEOUT_STYLE选项 
+* GRUB_TIMEOUT值更为10，代表等待10秒钟 
+
 不要忘记运行update-grub配置更新，使新GRUB_CMDLINE_LINUX生效。\n
 在本例中，cpu1将被配置为隔离态，保留给后续的时延测试程序专用。'isolcpus=1' 被添加到了GRUB_CMDLINE_LINUX里。相应的在后续"run_latency.sh"的脚本内，'taskset'命令指定了时延测试程序运行于cpu1.
 
@@ -96,7 +97,8 @@ $sudo su
   ```
   reboot
   ```
-![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/reboot.jpg)
+<div align=center><img src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/reboot.jpg">
+<div align=left>
 
 ## 6. 测试工具安装
 从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
@@ -133,15 +135,23 @@ Note: if "latency" program failed to run under root, please close group rt sched
   ```
 
 ## 7. BIOS 调整
-对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置，以下是一些建议修改项：
-* Disable any sleep & power saving;
-* Disable Hyperthreading;
-* Disable lower CPU power states (C states);
-* Let memory & internal bus matrix running high, especial [SA GV];
-* Reduce graphics frequency to minimum (100Hhz) if possible;
+对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置。总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行。在此基础上，如下选型要额外注意:
+
+* 关闭超线程：
+<div align=center><img width="400" height="150" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/HyperThreading.jpg">
+<div align=left>
+* 关闭CPU电源状态管理 (C states)：
+<div align=center><img width="400" height="150" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/C-States.jpg">
+<div align=left>
+* 让内部总线以最高频率运行 [SA GV]：
+<div align=center><img width="400" height="350" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/SA-GV.jpg">
+<div align=left>
+* 如果可能，降低GPU频率至最低(100Hhz)：
+<div align=center><img width="400" height="150" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/GT-Freq.jpg">
+<div align=left>
 
 ## 8. 测试例运行
-下载以下运行脚本至目标板'/opt/'目录。
+下载以下运行脚本至目标板:
 
   [run_glmark2.sh](tools/run_glmark2.sh) \
   [run_latency.sh](tools/run_latency.sh) \
@@ -159,7 +169,8 @@ Note: if "latency" program failed to run under root, please close group rt sched
 如果遇到如下错误: \
 `operation not permitted`
 请执行 \
-`sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
+`sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  \
+最后一列, "lat worst" 是最重要的实时性测试指标,单位是微秒。
 
 ## 9. 深入阅读
 
