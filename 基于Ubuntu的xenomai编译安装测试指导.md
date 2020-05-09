@@ -29,6 +29,7 @@
   [https://github.com/intel/linux-stable-xenomai](https://github.com/intel/linux-stable-xenomai)
   
   ```
+  mkdir workspace && cd workspace
   git clone https://github.com/intel/linux-stable-xenomai
   cd linux-stable-xenomai
   git checkout F/4.19.59/base/ipipe/xenomai_3.1
