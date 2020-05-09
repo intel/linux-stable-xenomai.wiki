@@ -14,6 +14,8 @@
 
 ## 1. Overview
 This Wiki descript how to set up an environment to test the performance on xenomai.
+Xenomai 3.x official document for install and setup is here: [Setting_Up](https://gitlab.denx.de/Xenomai/xenomai/-/wikis/Setting_Up) \
+This wiki page is a simplified guide focus on x86_64 uefi hardware.
 
 ## 2. Enviroment Setup
 Install Ubuntu Desktop 18.04
