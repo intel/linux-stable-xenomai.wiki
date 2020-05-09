@@ -146,6 +146,7 @@ Note: if "latency" program failed to run under root, please close group rt sched
 
 新打开一个terminal窗口, 执行 `./run_glmark2.sh`  
 新打开一个terminal窗口, 执行 `sudo ./run_latency.sh`  
-If meet error(operation not permitted), execute `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
+If meet error(operation not permitted), execute \
+`sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
 
 ***
