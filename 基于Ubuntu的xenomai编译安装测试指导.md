@@ -87,11 +87,10 @@ Note: if "latency" program failed to run under root, please close group rt sched
 
   `sudo sysctl -w kernel.sched_rt_runtime_us=-1`
 
-'glmark2' 和 'stressapptest' 被用于xenomai时延测试时的背景程序, 如果测试板可以联网，可直接使用'apt-get'完成这两个程序的安装。
+'glmark2' 被用于xenomai时延测试时的背景程序, 如果测试板可以联网，可直接使用'apt-get'完成安装。
 
   ```
   sudo apt-get install glmark2
-  sudo apt-get install stressapptest
   ```
 如果测试板无法联网，从以下链接可获取相应的deb软件包，完成手动安装。
 
