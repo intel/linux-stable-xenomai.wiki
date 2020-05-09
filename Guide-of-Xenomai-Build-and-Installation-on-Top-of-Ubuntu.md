@@ -7,6 +7,8 @@
 * [6 Tools Install](#6-tools-install)
 * [7 BIOS Tune](#7-bios-tune)
 * [8 Testing Run](#8-testing-run)
+* [9 Further Read](#9-further-read)
+* [10 Support](#10-support)
 
 ***
 
@@ -129,5 +131,15 @@ Make them executable using 'chmod +x' and checking the kernel version before run
 Open a new terminal, execute `./run_glmark2.sh`  
 Open a new terminal, execute `sudo ./run_latency.sh`  
 If meet error(operation not permitted), execute `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
+
+## 9. Further Read
+
+[resource-director-technology](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/resource-director-technology.html) \
+[cache-allocation-technology (CAT)](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/cache-allocation-technology-white-paper.pdf) \
+[intel-cmt-cat](https://github.com/intel/intel-cmt-cat) 
+
+## 10. Support
+
+Pls fill issue or send email to Xenomai maillist: xenomai@xenomai.org if any question rise, thanks.
 
 ***
