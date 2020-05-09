@@ -85,7 +85,10 @@ $sudo su
   sudo nano /etc/default/grub
   sudo update-grub
   ```
-![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/GrubConfig.jpg)
+
+<div align=center><img width="400" height="150" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/GrubConfig.jpg">
+<div align=left>
+
 
 启动时选择正确的内核版本。
 
