@@ -74,7 +74,11 @@ $sudo su
   sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
   sudo dpkg -i linux-libc-dev_3.1_amd64.deb
   ```
-更新'/etc/default/grub' 文件内的GRUB_CMDLINE_LINUX值为"[value of kernel-cmdline](tools/kernel-cmdline.txt)"，运行grub配置更新，使新GRUB_CMDLINE_LINUX生效。  
+更新'/etc/default/grub'文件 \
+* GRUB_CMDLINE_LINUX值更新为"[value of kernel-cmdline](tools/kernel-cmdline.txt)" \
+* 关闭 GRUB_TIMEOUT_STYLE选项 \
+* GRUB_TIMEOUT值更为10，代表等待10秒钟 \
+不要忘记运行update-grub配置更新，使新GRUB_CMDLINE_LINUX生效。\n
 在本例中，cpu1将被配置为隔离态，保留给后续的时延测试程序专用。'isolcpus=1' 被添加到了GRUB_CMDLINE_LINUX里。相应的在后续"run_latency.sh"的脚本内，'taskset'命令指定了时延测试程序运行于cpu1.
 
   ```
