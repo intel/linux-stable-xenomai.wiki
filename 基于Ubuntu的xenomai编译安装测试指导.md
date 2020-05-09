@@ -11,7 +11,8 @@
 ***
 
 ## 1. 概述
-本文档讲述了如何基于Ubuntu搭建一个xenomai测试环境。
+本文档讲述了如何基于Ubuntu搭建一个xenomai测试环境。\
+Xenomai 3.x official document for install and setup is here: [Setting_Up](https://gitlab.denx.de/Xenomai/xenomai/-/wikis/Setting_Up) 
 
 ## 2. 环境配置
 安装 Ubuntu Desktop 18.04
