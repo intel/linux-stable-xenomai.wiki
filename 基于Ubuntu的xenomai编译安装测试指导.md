@@ -19,8 +19,9 @@
 
 安装相关工具集合，主要包括源代码下载工具，编译所必须的工具和库。
   ```
-  sudo apt-get update
-  sudo apt-get install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
+  sudo apt update
+  sudo apt install vim ssh
+  sudo apt install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
   ```
 
 ## 3. 源代码下载
