@@ -13,25 +13,26 @@
 ***
 
 ## 1. 概述
-本文档讲述了如何基于Ubuntu搭建一个xenomai测试环境。\
-Xenomai 3.x official document for install and setup is here: [Setting_Up](https://gitlab.denx.de/Xenomai/xenomai/-/wikis/Setting_Up) \
-This wiki page is a simplified guide focus on x86_64 uefi hardware.
+本文档讲述了如何基于Ubuntu 18.04 搭建一个xenomai测试环境, 您也可以选择Debian 10 等其他Linux发行版本进行实验。
+Xenomai 3.x 官方的内核制作和安装文档请阅读这里: [Setting_Up](https://gitlab.denx.de/Xenomai/xenomai/-/wikis/Setting_Up) \
+这个wiki指导是官方文档的一个简化版, 重点针对 x86_64 uefi 硬件。
 
 ## 2. 环境配置
 安装 Ubuntu Desktop 18.04
   [https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop](https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop)
 
-[optional]Proxy setting for apt install (on Ubuntu 18.04) if your network is under proxy: \
-make sure current shell have valid environment variables for proxy by: 
+[可选]如果您的网络环境需要设置代理才能运行apt, 在Ubuntu 18.04上, 可以把代理的环境变量添加到/etc/environment \
+首先检查一下当前shell是否有有效的http_proxy, https_proxy等环境变量, all_proxy也可以: 
 ```
 $env | grep -i proxy
->http_proxy=http://xxx.abc.com:8080/
->https_proxy=http://xxx.abc.com:8080/
+http_proxy=http://xxx.abc.com:8080/
+https_proxy=http://xxx.abc.com:8080/
+all_proxy=http://xxx.ab.com:1080/
 ```
-write these environment variables to /etc/environment: \
+可以用如下命令直接添加相关环境变量到文件/etc/environment \
 ```
 $sudo su
-#printf "\n\nhttp_proxy=${http_proxy}\nhttps_proxy=${https_proxy}\n\n" >> /etc/environment
+#printf "\n\nhttp_proxy=${http_proxy}\nhttps_proxy=${https_proxy}\nall_proxy=${all_proxy}\n\n" >> /etc/environment
 ```
 
 安装相关工具集合，主要包括源代码下载工具，编译所必须的工具和库。
