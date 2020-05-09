@@ -7,6 +7,8 @@
 * [6 测试工具安装](#6-测试工具安装)
 * [7 BIOS 调整](#7-BIOS-调整)
 * [8 测试例运行](#8-测试例运行)
+* [9 Further Read](#9-further-read)
+* [10 Support](#10-support)
 
 ***
 
@@ -148,5 +150,15 @@ Note: if "latency" program failed to run under root, please close group rt sched
 新打开一个terminal窗口, 执行 `sudo ./run_latency.sh`  
 If meet error(operation not permitted), execute \
 `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
+
+## 9. Further Read
+
+[resource-director-technology](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/resource-director-technology.html) \
+[cache-allocation-technology (CAT)](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/cache-allocation-technology-white-paper.pdf) \
+[intel-cmt-cat](https://github.com/intel/intel-cmt-cat) 
+
+## 10. Support
+
+Pls fill issue or send email to Xenomai maillist: xenomai@xenomai.org if any question rise, thanks.
 
 ***
