@@ -19,6 +19,19 @@ This wiki page is a simplified guide focus on x86_64 uefi hardware.
 安装 Ubuntu Desktop 18.04
   [https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop](https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop)
 
+[optional]Proxy setting for apt install (on Ubuntu 18.04) if your network is under proxy: \
+make sure current shell have valid environment variables for proxy by: 
+```
+$env | grep -i proxy
+>http_proxy=http://xxx.abc.com:8080/
+>https_proxy=http://xxx.abc.com:8080/
+```
+write these environment variables to /etc/environment: \
+```
+$sudo su
+#printf "\n\nhttp_proxy=${http_proxy}\nhttps_proxy=${https_proxy}\n\n" >> /etc/environment
+```
+
 安装相关工具集合，主要包括源代码下载工具，编译所必须的工具和库。
   ```
   sudo apt update
