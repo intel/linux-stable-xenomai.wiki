@@ -121,6 +121,7 @@ $ dmesg | grep -i xenomai
   tar xvf xenomai-3.1.tar.bz2 
   cd xenomai-3.1
   ./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared 
+  make
   sudo make install
   sudo /opt/xenomai-3.1/bin/latency   ### successfully run means installation good!
   ```
