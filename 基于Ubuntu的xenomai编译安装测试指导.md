@@ -100,6 +100,19 @@ $sudo su
 <div align=center><img src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/reboot.jpg">
 <div align=left>
 
+进入系统以后，可以用`dmesg | grep -i xenomai` 检查一下当前内核是否包含Xenomai：
+
+```
+$ dmesg | grep -i xenomai
+[    0.000000] Linux version 4.19.59-xenomai+ (gcc version 7.5.0 (Ubuntu 7.5.0-3ubuntu1~18.04)) #3.1 SMP PREEMPT
+[    1.047397] [Xenomai] scheduling class idle registered.
+[    1.047399] [Xenomai] scheduling class rt registered.
+[    1.047466] I-pipe: head domain Xenomai registered.
+[    1.048794] [Xenomai] allowing access to group 1234
+[    1.048821] [Xenomai] Cobalt v3.1 [DEBUG]
+               *** RTnet for Xenomai v3.1 ***
+```
+
 ## 6. 测试工具安装
 从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
 
