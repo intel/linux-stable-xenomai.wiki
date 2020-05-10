@@ -36,7 +36,7 @@ Get the xenomai source code from the github.
   git clone https://github.com/intel/linux-stable-xenomai
   cd linux-stable-xenomai
   git checkout F/4.19.59/base/ipipe/xenomai_3.1
-  ```
+  ```./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
 
 ## 4. Package Build
 Create an 'out' directory to save the temporary build result, then start the build procedure.
@@ -83,6 +83,7 @@ Download 'xenomai-3.1.tar.bz2' package from xenomai.org and install it with the 
   tar xvf xenomai-3.1.tar.bz2 
   cd xenomai-3.1
   ./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared 
+  sudo make -j4
   sudo make install
   sudo /opt/xenomai-3.1/bin/latency   ### successfully run means installation good!
   ```
