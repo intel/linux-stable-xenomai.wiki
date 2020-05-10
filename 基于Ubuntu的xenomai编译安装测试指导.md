@@ -26,7 +26,7 @@ Xenomai 3.x 官方的内核制作和安装文档请阅读这里: [Setting_Up](ht
 ```
 $env | grep -i proxy
 http_proxy=http://xxx.abc.com:8080/
-https_proxy=http://xxx.abc.com:8080/
+https_proxy=http://xxx.abc.com:8080/./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
 all_proxy=http://xxx.ab.com:1080/
 ```
 可以用如下命令直接添加相关环境变量到文件/etc/environment \
@@ -52,7 +52,7 @@ $sudo su
   cd linux-stable-xenomai
   git checkout F/4.19.59/base/ipipe/xenomai_3.1
   ```
-
+./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
 ## 4. 软件包构建
 新建一个'out'子目录，用于保存编译过程文件，然后开始版本编译。
 
@@ -121,7 +121,7 @@ $ dmesg | grep -i xenomai
   tar xvf xenomai-3.1.tar.bz2 
   cd xenomai-3.1
   ./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared 
-  make
+  make -j4
   sudo make install
   sudo /opt/xenomai-3.1/bin/latency   ### successfully run means installation good!
   ```
