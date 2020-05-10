@@ -15,7 +15,7 @@
 ## 1. 概述
 本文档讲述了如何基于Ubuntu 18.04 搭建一个xenomai测试环境, 您也可以选择Debian 10 等其他Linux发行版本进行实验。
 Xenomai 3.x 官方的内核制作和安装文档请阅读这里: [Setting_Up](https://gitlab.denx.de/Xenomai/xenomai/-/wikis/Setting_Up) \
-这个wiki指导是官方文档的一个简化版, 重点针对 x86_64 uefi 硬件。
+这个wiki指导是官方文档的一个简化版, 重点针对 x86_64 uefi 硬件平台。
 
 ## 2. 环境配置
 安装 Ubuntu Desktop 18.04
