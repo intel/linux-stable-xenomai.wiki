@@ -52,7 +52,7 @@ $sudo su
   cd linux-stable-xenomai
   git checkout F/4.19.59/base/ipipe/xenomai_3.1
   ```
-./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
+
 ## 4. 软件包构建
 新建一个'out'子目录，用于保存编译过程文件，然后开始版本编译。
 
