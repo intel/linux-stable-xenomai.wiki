@@ -29,14 +29,16 @@ Source code download and package building depend on the following tools and libr
   ```
 
 ## 3. SourceCode Download
+
 Get the xenomai source code from the github.
   [https://github.com/intel/linux-stable-xenomai](https://github.com/intel/linux-stable-xenomai)
   
-  ```
+```
   git clone https://github.com/intel/linux-stable-xenomai
   cd linux-stable-xenomai
   git checkout F/4.19.59/base/ipipe/xenomai_3.1
-  ```./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
+  ./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
+```
 
 ## 4. Package Build
 Create an 'out' directory to save the temporary build result, then start the build procedure.
