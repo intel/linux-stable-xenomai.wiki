@@ -26,8 +26,9 @@ Xenomai 3.x 官方的内核制作和安装文档请阅读这里: [Setting_Up](ht
 ```
 $env | grep -i proxy
 http_proxy=http://xxx.abc.com:8080/
-https_proxy=http://xxx.abc.com:8080/./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
+https_proxy=http://xxx.abc.com:8080/
 all_proxy=http://xxx.ab.com:1080/
+no_proxy=localhost,127.0.0.1,
 ```
 可以用如下命令直接添加相关环境变量到文件/etc/environment \
 ```
