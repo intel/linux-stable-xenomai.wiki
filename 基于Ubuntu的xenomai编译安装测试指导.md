@@ -36,12 +36,16 @@ $sudo su
 #printf "\n\nhttp_proxy=${http_proxy}\nhttps_proxy=${https_proxy}\nall_proxy=${all_proxy}\n\n" >> /etc/environment
 ```
 
-安装相关工具集合，主要包括源代码下载工具，编译所必须的工具和库。
+安装相关工具集合，主要包括源代码下载工具，编译kernel所必须的工具和库。
   ```
   sudo apt update
   sudo apt install vim ssh
   sudo apt install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
   ```
+Optional package may useful for developing but not required for kernel compile:
+```
+python python2.7 python3 python3-pip gawk wget diffstat curl unzip texinfo chrpath socat libsdl1.2-dev xterm cpio xz-utils iputils-ping whiptail
+```
 
 ## 3. 源代码下载
 从如下的github仓库获取完整的xenomai源代码。
