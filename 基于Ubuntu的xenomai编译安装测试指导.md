@@ -40,8 +40,10 @@ $sudo su
   ```
   sudo apt update
   sudo apt install vim ssh
-  sudo apt install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
+  sudo apt install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex bc
   ```
+above package name should both work for Ubuntu 18.04 & Debian 10; Ubuntu 20.04 not tested yet.
+
 Optional package may useful for developing but not required for kernel compile:
 ```
 python python2.7 python3 python3-pip gawk wget diffstat curl unzip texinfo chrpath socat libsdl1.2-dev xterm cpio xz-utils iputils-ping whiptail
