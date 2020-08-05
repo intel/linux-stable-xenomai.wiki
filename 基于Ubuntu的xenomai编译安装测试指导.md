@@ -22,18 +22,17 @@ Xenomai 3.x 官方的内核制作和安装文档请阅读这里: [Setting_Up](ht
   [https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop](https://ubuntu.com/tutorials/tutorial-install-ubuntu-desktop)
 
 [可选]如果您的网络环境需要设置代理才能运行apt, 在Ubuntu 18.04上, 可以把代理的环境变量添加到/etc/environment \
-首先检查一下当前shell是否有有效的http_proxy, https_proxy等环境变量, all_proxy也可以: 
+首先检查一下当前shell是否有有效的http_proxy, https_proxy等环境变量: 
 ```
 $env | grep -i proxy
 http_proxy=http://xxx.abc.com:8080/
 https_proxy=http://xxx.abc.com:8080/
-all_proxy=http://xxx.ab.com:1080/
 no_proxy=localhost,127.0.0.1,
 ```
 可以用如下命令直接添加相关环境变量到文件/etc/environment \
 ```
 $sudo su
-#printf "\n\nhttp_proxy=${http_proxy}\nhttps_proxy=${https_proxy}\nall_proxy=${all_proxy}\n\n" >> /etc/environment
+#printf "\n\nhttp_proxy=${http_proxy}\nhttps_proxy=${https_proxy}\nno_proxy=${no_proxy}\n\n" >> /etc/environment
 ```
 
 安装相关工具集合，主要包括源代码下载工具，编译kernel所必须的工具和库。
