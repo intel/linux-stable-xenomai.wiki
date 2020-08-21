@@ -66,7 +66,7 @@ python python2.7 python3 python3-pip gawk wget diffstat curl unzip texinfo chrpa
   outdir=../out_4.19.59
   mkdir ../${outdir}
   cp arch/x86/configs/xenomai_test_defconfig ../${outdir}/.config
-  make O=../${outdir} oldconfig
+  make O=../${outdir} olddefconfig
   make bindeb-pkg O=../${outdir} KDEB_PKGVERSION=3.1 -j$(nproc --all)
   ```
 如果编译成功，将在'../'目录下生成如下deb软件包。
