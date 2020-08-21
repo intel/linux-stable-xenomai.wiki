@@ -44,11 +44,13 @@ Get the xenomai source code from the github.
 Create an 'out' directory to save the temporary build result, then start the build procedure.
 
   ```
-  mkdir ../out
-  cp arch/x86/configs/xenomai_test_defconfig ../out/.config
-  make O=../out oldconfig
-  make bindeb-pkg O=../out KDEB_PKGVERSION=3.1 -j$(nproc --all)
+  outdir=../out_4.19.59
+  mkdir ../${outdir}
+  cp arch/x86/configs/xenomai_test_defconfig ../${outdir}/.config
+  make O=../${outdir} olddefconfig
+  make bindeb-pkg O=../${outdir} KDEB_PKGVERSION=3.1 -j$(nproc --all)
   ```
+
 If the build is successful, those below files will be generated under '../' directory.
 
 ![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/build.jpg)
