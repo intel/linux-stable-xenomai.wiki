@@ -13,7 +13,7 @@
 ***
 
 ## 1. Overview
-This Wiki descript how to set up an environment to test the performance on xenomai.
+This wiki descript how to set up an environment to test the performance on xenomai.
 Xenomai 3.x official document for install and setup is here: [Setting_Up](https://gitlab.denx.de/Xenomai/xenomai/-/wikis/Setting_Up) \
 This wiki page is a simplified guide focus on x86_64 uefi hardware.
 
@@ -28,19 +28,18 @@ Source code download and package building depend on the following tools and libr
   sudo apt-get install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
   ```
 
-## 3. SourceCode Download
+## 3. Source Code Download
 
-Get the xenomai source code from the github.
+Get the Linux kernel source code with pre-patched Ipipe&Xenomai from the github.
   [https://github.com/intel/linux-stable-xenomai](https://github.com/intel/linux-stable-xenomai)
   
 ```
   git clone https://github.com/intel/linux-stable-xenomai
   cd linux-stable-xenomai
   git checkout F/4.19.59/base/ipipe/xenomai_3.1
-  ./configure --prefix=/opt/xenomai-3.1 --with-core=cobalt  --enable-smp  --enable-pshared
 ```
 
-## 4. Package Build
+## 4. Deb Package Build
 Create an 'out' directory to save the temporary build result, then start the build procedure.
 
   ```
@@ -61,7 +60,6 @@ Install those new kernel packages on the target board.
   ```
   sudo dpkg -i linux-image-4.19.59-xenomai+_3.1_amd64.deb
   sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
-  sudo dpkg -i linux-libc-dev_3.1_amd64.deb
   ```
 Set new value to GRUB_CMDLINE_LINUX="[value of kernel-cmdline](tools/kernel-cmdline.txt)" in '/etc/default/grub' file. Then update the grub configuration.   
 In this case, cpu1 is isolated for the following latency testing. 'isolcpus=1' is added in the CMDLINE. Accordingly, in the following "run_latency.sh" script file, the cpu1 is specified to the 'latency' program by 'taskset' command.
@@ -79,7 +77,8 @@ Select the right kernel version after reboot the system.
   ```
 ![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/reboot.jpg)
 
-## 6. Tools Install
+## 6. Xenomai userspace lib install guide
+
 Download 'xenomai-3.1.tar.bz2' package from xenomai.org and install it with the below steps. The program 'latency' will be generated in '/opt/xenomai-3.1/bin' folder and used to evaluate the xenomai latency.
 
   ```
@@ -95,7 +94,7 @@ Note: if "latency" program failed to run under root, please close group rt sched
 
   `sudo sysctl -w kernel.sched_rt_runtime_us=-1`
 
-The program 'glmark2' and 'stressapptest' are used as background tasks when xenomai latency testing. You can install 'glmark2' and 'stressapptest' directly by 'apt-get' if the board is online. 
+The program 'glmark2' and 'stressapptest' are used as workload tasks when xenomai latency testing. You can install 'glmark2' and 'stressapptest' directly by 'apt-get' if the board is online. 
 
   ```
   sudo apt-get install glmark2
@@ -115,12 +114,12 @@ Copy those below packages to the target board manually and install them by 'dpkg
   sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
   ```
 
-## 7. BIOS Tune
+## 7. BIOS Setting
 Most Industry PC on the market cannot pass basic real-time benchmarks. Therefore, checking the BIOS configuration for the real-time profile is needed before your testing. Here are some recommendations (including but not limited):
 * Disable any sleep & power saving;
 * Disable Hyperthreading;
 * Disable lower CPU power states (C states);
-* Let memory & internal bus matrix running high, especial [SA GV];
+* Set [SA GV] freq running at fixed high, it is about internal bus matrix's power saving.
 * Reduce graphics frequency to minimum (100Hhz) if possible;
 
 ## 8. Testing Run
