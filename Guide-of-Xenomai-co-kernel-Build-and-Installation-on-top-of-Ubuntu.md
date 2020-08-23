@@ -138,6 +138,10 @@ Open a new terminal, execute `./run_glmark2.sh`
 Open a new terminal, execute `sudo ./run_latency.sh`  
 If meet error(operation not permitted), execute `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  
 
+To avoid negative value for minimum latency, set xenomai “gravity” to 0, \
+`$echo 0 >  /proc/xenomai/clock/coreclk`, or write your own value to the calibration file, \
+`$echo ${value_in_ns} > /proc/xenomai/latency`
+
 ## 9. Further Read
 
 [resource-director-technology](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/resource-director-technology.html) \
