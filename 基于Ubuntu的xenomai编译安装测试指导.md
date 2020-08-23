@@ -193,6 +193,10 @@ Note: if "latency" program failed to run under root, please close group rt sched
 `sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  \
 最后一列, "lat worst" 是最重要的实时性测试指标,单位是微秒。
 
+To avoid negative value for minimum latency, set xenomai “gravity” to 0, \
+`$echo 0 >  /proc/xenomai/clock/coreclk`, or write your own value to the calibration file, \
+`$echo ${value_in_ns} > /proc/xenomai/latency`
+
 ## 9. 深入阅读
 
 [resource-director-technology](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/resource-director-technology.html) \
