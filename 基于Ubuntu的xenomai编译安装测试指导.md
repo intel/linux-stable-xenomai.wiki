@@ -79,6 +79,15 @@ make olddefconfig
 make bindeb-pkg KDEB_PKGVERSION=3.1 -j$(nproc --all) 2>&1 | tee build.log
 ```
 
+if meet such error when build your own version:
+```
+*** No rule to make target 'debian/certs/debian-uefi-certs.pem', needed by 'certs/x509_certificate_list'.  Stop.
+```
+modify CONFIG_SYSTEM_TRUSTED_KEYS by:
+```
+sed -ri '/CONFIG_SYSTEM_TRUSTED_KEYS/s/=.+/=""/g' ${KBUILD_OUTPUT}/.config
+```
+
 如果编译成功，将在'../'目录下生成如下deb软件包。
 
 ![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/build.jpg)
