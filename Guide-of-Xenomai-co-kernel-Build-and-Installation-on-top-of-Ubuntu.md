@@ -49,6 +49,15 @@ Create an 'out' directory to save the temporary build result, then start the bui
   make O=../${outdir} olddefconfig
   make bindeb-pkg O=../${outdir} KDEB_PKGVERSION=3.1 -j$(nproc --all)
   ```
+or
+```
+mkdir ../out_4.19.59
+export KBUILD_OUTPUT=../out_4.19.59
+export KBUILD_VERBOSE=1
+cp arch/x86/configs/xenomai_test_defconfig ../${KBUILD_OUTPUT}/.config
+make olddefconfig
+make bindeb-pkg KDEB_PKGVERSION=3.1 -j$(nproc --all)
+```
 
 If the build is successful, those below files will be generated under '../' directory.
 
