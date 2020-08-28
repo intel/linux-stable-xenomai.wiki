@@ -69,6 +69,16 @@ python python2.7 python3 python3-pip gawk wget diffstat curl unzip texinfo chrpa
   make O=../${outdir} olddefconfig
   make bindeb-pkg O=../${outdir} KDEB_PKGVERSION=3.1 -j$(nproc --all)
   ```
+or 
+```
+mkdir ../out_4.19.59
+export KBUILD_OUTPUT=../out_4.19.59
+export KBUILD_VERBOSE=1
+cp arch/x86/configs/xenomai_test_defconfig ../${KBUILD_OUTPUT}/.config
+make olddefconfig
+make bindeb-pkg KDEB_PKGVERSION=3.1 -j$(nproc --all)
+```
+
 如果编译成功，将在'../'目录下生成如下deb软件包。
 
 ![build](https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/build.jpg)
