@@ -25,7 +25,7 @@ Source code download and package building depend on the following tools and libr
 
   ```
   sudo apt-get update
-  sudo apt-get install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex 
+  sudo apt-get install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex lz4
   ```
 
 ## 3. Source Code Download
