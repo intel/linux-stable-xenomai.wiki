@@ -39,7 +39,7 @@ $sudo su
   ```
   sudo apt update
   sudo apt install vim ssh
-  sudo apt install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex bc
+  sudo apt install -y git build-essential libssl-dev libelf-dev iasl python nasm openssl gcc-multilib bison flex bc lz4
   ```
 above package name should both work for Ubuntu 18.04 & Debian 10; Ubuntu 20.04 not tested yet.
 
