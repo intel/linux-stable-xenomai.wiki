@@ -67,7 +67,7 @@ python python2.7 python3 python3-pip gawk wget diffstat curl unzip texinfo chrpa
   mkdir ../${outdir}
   cp arch/x86/configs/xenomai_test_defconfig ../${outdir}/.config
   make O=../${outdir} olddefconfig
-  make bindeb-pkg O=../${outdir} KDEB_PKGVERSION=3.1 -j$(nproc --all)
+  make bindeb-pkg O=../${outdir} KDEB_PKGVERSION=1 -j$(nproc --all)
   ```
 or 
 ```
@@ -76,7 +76,7 @@ export KBUILD_OUTPUT=../out_4.19.59
 export KBUILD_VERBOSE=1
 cp arch/x86/configs/xenomai_test_defconfig ../${KBUILD_OUTPUT}/.config
 make olddefconfig
-make bindeb-pkg KDEB_PKGVERSION=3.1 -j$(nproc --all) 2>&1 | tee build.log
+make bindeb-pkg KDEB_PKGVERSION=1 -j$(nproc --all) 2>&1 | tee build.log
 ```
 
 if meet such error when build your own version:
