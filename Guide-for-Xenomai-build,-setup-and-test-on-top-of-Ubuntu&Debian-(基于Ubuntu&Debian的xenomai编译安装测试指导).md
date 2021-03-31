@@ -168,12 +168,26 @@ $ dmesg | grep -i xenomai
 
 ## 8. 启动后配置
 
-对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置。总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行。在此基础上，如下选项要额外注意:
+系统启动后, 也必须对系统状态做一些配置. 总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行.
 
-1. 关闭超线程: [hyperthreading = disable]
-2. 锁定CPU C-states: [CPU C-states = C0]
-3. 让内部总线以最高频率运行,或者关闭: [SA GV = high | disable]
-4. 如果可能，降低GPU频率至最低: [GPU freq <= 300Mhz]
+In intel_idle driver, lock CPU C-State, and set governor to "performance":
+
+```
+### if not print "intel_idle", remove "poll=idle" in kernel boot parameters <br>
+cat  /sys/devices/system/cpu/cpuidle/current_driver<br>
+### should only have state0 and 1 after apply "intel_idle.max_cstate=1"
+echo 1 > /sys/devices/system/cpu/cpu0/cpuidle/state1/disable
+echo 1 > /sys/devices/system/cpu/cpu1/cpuidle/state1/disable
+echo 1 > /sys/devices/system/cpu/cpu2/cpuidle/state1/disable
+echo 1 > /sys/devices/system/cpu/cpu3/cpuidle/state1/disable
+### disable turbo freq<br>
+echo 1 > /sys/devices/system/cpu/intel_pstate/no_turbo<br>
+### set governor
+echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
+echo performance > /sys/devices/system/cpu/cpu1/cpufreq/scaling_governor
+echo performance > /sys/devices/system/cpu/cpu2/cpufreq/scaling_governor
+echo performance > /sys/devices/system/cpu/cpu3/cpufreq/scaling_governor
+```
 
 ## 9. 测试例运行
 下载以下运行脚本至目标板:
