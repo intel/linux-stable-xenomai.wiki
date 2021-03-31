@@ -1,15 +1,16 @@
 # 目录
-* [1 概述](#1-概述)
-* [2 环境配置](#2-环境配置)
-* [3 源代码下载](#3-源代码下载)
-* [4 软件包构建](#4-软件包构建)
-* [5 新内核安装](#5-新内核安装)
-* [6 配置内核启动参数](#6-kernel-parameters)
-* [7 测试工具安装](#7-测试工具安装)
-* [8 启动后配置](#8-启动后配置)
-* [9 测试例运行](#9-测试例运行)
-* [10 深入阅读](#10-深入阅读)
-* [11 支持](#11-支持)
+* [01 概述](#1-概述)
+* [02 环境配置](#2-环境配置)
+* [03 源代码下载](#3-源代码下载)
+* [04 软件包构建](#4-软件包构建)
+* [05 新内核安装](#5-新内核安装)
+* [06 配置内核启动参数](#6-kernel-parameters)
+* [07 测试工具安装](#7-测试工具安装)
+* [08 启动后配置](#8-启动后配置)
+* [09 测试例运行](#9-测试例运行)
+* [10 可能遇到的问题](#10-may-seen-issues)
+* [11 深入阅读](#11-深入阅读)
+* [12 支持](#12-支持)
 
 ***
 
@@ -145,9 +146,6 @@ $ dmesg | grep -i xenomai
   sudo make install
   sudo /opt/xenomai-3.1/bin/latency   ### successfully run means installation good!
   ```
-Note: if "latency" program failed to run under root, please close group rt schedule policy use:
-
-  `sudo sysctl -w kernel.sched_rt_runtime_us=-1`
 
 'glmark2' 被用于xenomai时延测试时的背景程序, 如果测试板可以联网，可直接使用'apt-get'完成安装。
 
@@ -169,15 +167,13 @@ Note: if "latency" program failed to run under root, please close group rt sched
   ```
 
 ## 8. 启动后配置
+
 对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置。总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行。在此基础上，如下选项要额外注意:
 
-关闭超线程: [hyperthreading = disable]
-
-锁定CPU C-states: [CPU C-states = C0]
-
-让内部总线以最高频率运行,或者关闭: [SA GV = high | disable]
-
-如果可能，降低GPU频率至最低: [GPU freq <= 300Mhz]
+1. 关闭超线程: [hyperthreading = disable]
+2. 锁定CPU C-states: [CPU C-states = C0]
+3. 让内部总线以最高频率运行,或者关闭: [SA GV = high | disable]
+4. 如果可能，降低GPU频率至最低: [GPU freq <= 300Mhz]
 
 ## 9. 测试例运行
 下载以下运行脚本至目标板:
@@ -216,13 +212,19 @@ To avoid negative value for minimum latency, set xenomai “gravity” to 0, \
 `$echo 0 >  /proc/xenomai/clock/coreclk`, or write your own value to the calibration file, \
 `$echo ${value_in_ns} > /proc/xenomai/latency`
 
-## 10. 深入阅读
+## 10. 可能遇到的问题
+
+Note: if "latency" program failed to run under root, please close group rt schedule policy use:
+  `sudo sysctl -w kernel.sched_rt_runtime_us=-1`
+
+
+## 11. 深入阅读
 
 [resource-director-technology](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/resource-director-technology.html) \
 [cache-allocation-technology (CAT)](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/cache-allocation-technology-white-paper.pdf) \
 [intel-cmt-cat](https://github.com/intel/intel-cmt-cat) 
 
-## 11. 支持
+## 12. 支持
 
 如果有任何问题, 请提交issue, 或者发邮件至Xenomai邮件列表: xenomai@xenomai.org, 谢谢!
 
