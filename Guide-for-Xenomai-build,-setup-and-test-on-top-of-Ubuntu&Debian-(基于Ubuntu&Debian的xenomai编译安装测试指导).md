@@ -185,7 +185,7 @@ Note: if "latency" program failed to run under root, please close group rt sched
 run_latency.sh:
 ```
 #!/bin/bash
-cpu="1"
+cpu="2"
 cycle="250"
 xenomai_dir="/opt/xenomai-3.1"
 time_total="345600"
