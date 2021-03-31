@@ -133,7 +133,7 @@ $ dmesg | grep -i xenomai
                *** RTnet for Xenomai v3.1 ***
 ```
 
-## 6. 测试工具安装 (on kernel 4.19.x)
+## 7. 测试工具安装 (on kernel 4.19.x)
 从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
 
   ```
@@ -168,7 +168,7 @@ Note: if "latency" program failed to run under root, please close group rt sched
   sudo dpkg -i msr-tools_1.3-2build1_amd64.deb
   ```
 
-## 7. BIOS 调整
+## 8. 启动后配置
 对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置。总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行。在此基础上，如下选项要额外注意:
 
 关闭超线程: [hyperthreading = disable]
@@ -179,39 +179,43 @@ Note: if "latency" program failed to run under root, please close group rt sched
 
 如果可能，降低GPU频率至最低: [GPU freq <= 300Mhz]
 
-## 8. 测试例运行
+## 9. 测试例运行
 下载以下运行脚本至目标板:
+
+
+```
+#!/bin/bash
+cpu="1"
+cycle="250"
+xenomai_dir="/opt/xenomai-3.1"
+time_total="345600"
+####################################################################
+taskset -c $cpu $xenomai_dir/bin/latency -g ./latency.histo.log -s -p $cycle -c $cpu -P 99 -T $time_total 2>&1 | tee ./latency.log
+```
 
   [run_glmark2.sh](tools/run_glmark2.sh) \
   [run_latency.sh](tools/run_latency.sh) \
-  [turnoff_rt-group-sched.sh](tools/turnoff_rt-group-sched.sh)
+
 
 使用'chmod +x'命令为这些脚本文件添加可执行属性。在运行脚本前运行'uname -a'确认内核版本。
 
-  ```
-  chmod +x run_glmark2.sh run_latency.sh turnoff_rt-group-sched.sh
-  uname -a
-  ```
 
 新打开一个terminal窗口, 执行 `./run_glmark2.sh`  
 新打开一个terminal窗口, 执行 `sudo ./run_latency.sh`  
-如果遇到如下错误: \
-`operation not permitted`
-请执行 \
-`sudo ./turnoff_rt-group-sched.sh`  then `sudo ./run_latency.sh`  \
+
 最后一列, "lat worst" 是最重要的实时性测试指标,单位是微秒。
 
 To avoid negative value for minimum latency, set xenomai “gravity” to 0, \
 `$echo 0 >  /proc/xenomai/clock/coreclk`, or write your own value to the calibration file, \
 `$echo ${value_in_ns} > /proc/xenomai/latency`
 
-## 9. 深入阅读
+## 10. 深入阅读
 
 [resource-director-technology](https://www.intel.cn/content/www/cn/zh/architecture-and-technology/resource-director-technology.html) \
 [cache-allocation-technology (CAT)](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/cache-allocation-technology-white-paper.pdf) \
 [intel-cmt-cat](https://github.com/intel/intel-cmt-cat) 
 
-## 10. 支持
+## 11. 支持
 
 如果有任何问题, 请提交issue, 或者发邮件至Xenomai邮件列表: xenomai@xenomai.org, 谢谢!
 
