@@ -56,28 +56,18 @@ python python2.7 python3 python3-pip gawk wget diffstat curl unzip texinfo chrpa
   mkdir workspace && cd workspace
   git clone https://github.com/intel/linux-stable-xenomai
   cd linux-stable-xenomai
-  git checkout F/4.19.59/base/ipipe/xenomai_3.1
+  git checkout F/4.19.59/base/ipipe/xenomai_3.1    ### use branch "RC/5.4.61/base/ipipe/xenomai_next" for kernel 5.4.x
   ```
 
 ## 4. 软件包构建
-新建一个'out'子目录，用于保存编译过程文件，然后开始版本编译。
+我们制作一个简单的bash脚本,简化了手工编译的过程:
 
   ```
-  outdir=../out_4.19.59
-  mkdir ../${outdir}
-  cp arch/x86/configs/xenomai_test_defconfig ../${outdir}/.config
-  make O=../${outdir} olddefconfig
-  make bindeb-pkg O=../${outdir} KDEB_PKGVERSION=1 -j$(nproc --all)
+  bash build-deb.sh --help           ### help
+  bash build-deb.sh                  ### build - without clean previous output
+  bash build-deb.sh --clean-build    ### build - clean previous output before build
+  bash build-deb.sh --clean-all      ### clean - clean previous output then exit
   ```
-or 
-```
-mkdir ../out_4.19.59
-export KBUILD_OUTPUT=../out_4.19.59
-export KBUILD_VERBOSE=1
-cp arch/x86/configs/xenomai_test_defconfig ../${KBUILD_OUTPUT}/.config
-make olddefconfig
-make bindeb-pkg KDEB_PKGVERSION=1 -j$(nproc --all) 2>&1 | tee build.log
-```
 
 if meet such error when build your own version:
 ```
@@ -96,9 +86,8 @@ sed -ri '/CONFIG_SYSTEM_TRUSTED_KEYS/s/=.+/=""/g' ${KBUILD_OUTPUT}/.config
 在目标板上安装新生成的内核软件包。
 
   ```
-  sudo dpkg -i linux-image-4.19.59-xenomai+_3.1_amd64.deb
   sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
-  sudo dpkg -i linux-libc-dev_3.1_amd64.deb
+  sudo dpkg -i linux-image-4.19.59-xenomai+_3.1_amd64.deb
   ```
 更新'/etc/default/grub'文件 
 * GRUB_CMDLINE_LINUX值更新为"[value of kernel-cmdline](tools/kernel-cmdline.txt)" 
@@ -139,7 +128,7 @@ $ dmesg | grep -i xenomai
                *** RTnet for Xenomai v3.1 ***
 ```
 
-## 6. 测试工具安装
+## 6. 测试工具安装 (kernel 4.19.x)
 从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
 
   ```
@@ -177,18 +166,13 @@ Note: if "latency" program failed to run under root, please close group rt sched
 ## 7. BIOS 调整
 对于市场上大多数工控机而言，使用默认BIOS配置通常很难满足基本的实时性要求，一般需要在测试前修改与实时性相关的BIOS配置。总的指导原则是关闭所有的休眠和省电相关选项, 让CPU,Memory,内部总线和其他组件以固定频率运行; 关闭所有可能产生高延迟的设置。同时要注意单板散热，不能关闭Thermal监控。如果散热不佳，应降低CPU频率运行。在此基础上，如下选项要额外注意:
 
-关闭超线程：
-<div align=center><img width="200" height="80" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/HyperThreading.jpg">
-<div align=left>
-关闭CPU电源状态管理 (C states)：
-<div align=center><img width="200" height="80" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/C-States.jpg">
-<div align=left>
-让内部总线以最高频率运行 [SA GV]：
-<div align=center><img width="200" height="100" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/SA-GV.jpg">
-<div align=left>
-如果可能，降低GPU频率至最低(100Hhz)：
-<div align=center><img width="200" height="80" src="https://raw.githubusercontent.com/wiki/intel/linux-stable-xenomai/images/GT-Freq.jpg">
-<div align=left>
+关闭超线程: [hyperthreading = disable]
+
+锁定CPU C-states: [CPU C-states = C0]
+
+让内部总线以最高频率运行,或者关闭: [SA GV = high | disable]
+
+如果可能，降低GPU频率至最低: [GPU freq <= 300Mhz]
 
 ## 8. 测试例运行
 下载以下运行脚本至目标板:
