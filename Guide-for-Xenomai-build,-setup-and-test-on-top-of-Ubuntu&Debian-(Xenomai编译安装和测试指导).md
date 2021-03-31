@@ -135,7 +135,8 @@ $ dmesg | grep -i xenomai
 ```
 
 ## 7. 测试工具安装 (on kernel 4.19.x)
-从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
+从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。\
+在kernel 5.4.x上, 不能使用xenomai-3.1版本, 请下载xenomai最新的master branch或者next branch.
 
   ```
   wget https://xenomai.org/downloads/xenomai/stable/xenomai-3.1.tar.bz2
