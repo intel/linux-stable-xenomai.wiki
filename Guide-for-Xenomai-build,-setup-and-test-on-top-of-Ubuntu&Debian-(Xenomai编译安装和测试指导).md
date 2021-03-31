@@ -173,20 +173,34 @@ $ dmesg | grep -i xenomai
 In intel_idle driver, lock CPU C-State, and set governor to "performance":
 
 ```
-### if not print "intel_idle", remove "poll=idle" in kernel boot parameters <br>
-cat  /sys/devices/system/cpu/cpuidle/current_driver<br>
+### if not print "intel_idle", remove "poll=idle" in kernel boot parameters
+cat  /sys/devices/system/cpu/cpuidle/current_driver
 ### should only have state0 and 1 after apply "intel_idle.max_cstate=1"
 echo 1 > /sys/devices/system/cpu/cpu0/cpuidle/state1/disable
 echo 1 > /sys/devices/system/cpu/cpu1/cpuidle/state1/disable
 echo 1 > /sys/devices/system/cpu/cpu2/cpuidle/state1/disable
 echo 1 > /sys/devices/system/cpu/cpu3/cpuidle/state1/disable
-### disable turbo freq<br>
-echo 1 > /sys/devices/system/cpu/intel_pstate/no_turbo<br>
+### disable turbo freq
+echo 1 > /sys/devices/system/cpu/intel_pstate/no_turbo
 ### set governor
 echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 echo performance > /sys/devices/system/cpu/cpu1/cpufreq/scaling_governor
 echo performance > /sys/devices/system/cpu/cpu2/cpufreq/scaling_governor
 echo performance > /sys/devices/system/cpu/cpu3/cpufreq/scaling_governor
+```
+
+Lock CPU, GPU freq and disable SAGV (SAGV's formal name is System Agent Speedstep):
+
+```
+### adjust and lock CPU freq (to do)
+### /sys/devices/system/cpu/cpu${i}/cpufreq/scaling_min_freq
+### /sys/devices/system/cpu/cpu${i}/cpufreq/scaling_max_freq
+### adjust and lock GPU freq
+echo 700 > /sys/devices/pci0000:00/0000:00:02.0/drm/card0/gt_boost_freq_mhz
+echo 700 > /sys/devices/pci0000\:00/0000\:00\:02.0/drm/card0/gt_max_freq_mhz
+echo 700 > /sys/devices/pci0000\:00/0000\:00\:02.0/drm/card0/gt_min_freq_mhz
+### disable SAGV at runtime
+echo 1 > /sys/kernel/debug/dri/0/i915_sagv_disable
 ```
 
 ## 9. 测试例运行
