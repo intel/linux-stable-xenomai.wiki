@@ -182,7 +182,7 @@ Note: if "latency" program failed to run under root, please close group rt sched
 ## 9. 测试例运行
 下载以下运行脚本至目标板:
 
-
+run_latency.sh:
 ```
 #!/bin/bash
 cpu="1"
@@ -192,13 +192,20 @@ time_total="345600"
 ####################################################################
 taskset -c $cpu $xenomai_dir/bin/latency -g ./latency.histo.log -s -p $cycle -c $cpu -P 99 -T $time_total 2>&1 | tee ./latency.log
 ```
-
-  [run_glmark2.sh](tools/run_glmark2.sh) \
-  [run_latency.sh](tools/run_latency.sh) \
-
+run_glmark2.sh:
+```
+#!/bin/bash
+amount="8"
+##################################
+i="0"
+while [ $i -lt $amount ]
+do
+	glmark2 --run-forever &
+	i=$[$i+1]
+done
+```
 
 使用'chmod +x'命令为这些脚本文件添加可执行属性。在运行脚本前运行'uname -a'确认内核版本。
-
 
 新打开一个terminal窗口, 执行 `./run_glmark2.sh`  
 新打开一个terminal窗口, 执行 `sudo ./run_latency.sh`  
