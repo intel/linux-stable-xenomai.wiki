@@ -4,7 +4,7 @@
 * [3 源代码下载](#3-源代码下载)
 * [4 软件包构建](#4-软件包构建)
 * [5 新内核安装](#5-新内核安装)
-* [6 配置kernel parameters](#6-kernel-parameters)
+* [6 配置内核启动参数](#6-kernel-parameters)
 * [7 测试工具安装](#7-测试工具安装)
 * [8 启动后配置](#8-启动后配置)
 * [9 测试例运行](#9-测试例运行)
@@ -90,16 +90,20 @@ sed -ri '/CONFIG_SYSTEM_TRUSTED_KEYS/s/=.+/=""/g' ${KBUILD_OUTPUT}/.config
   sudo dpkg -i linux-headers-4.19.59-xenomai+_3.1_amd64.deb
   sudo dpkg -i linux-image-4.19.59-xenomai+_3.1_amd64.deb
   ```
-更新'/etc/default/grub'文件 
-* GRUB_CMDLINE_LINUX值更新为"[value of kernel-cmdline](tools/kernel-cmdline.txt)" 
+ 内核的deb包会自动调用update-grub更新'/etc/default/grub'文件, 但是我们还需要手工更新kernel boot parameters.
+
+## 6. 配置内核启动参数 (假设CPU是 4CORE4THREAD or 4CORE8THREAD, 把实时程序限定隔离在core 2和core 3)
+```
+sudo nano /etc/default/grub
+```
+* GRUB_CMDLINE_LINUX值更新为"nosmt noefi intel_idle.max_cstate=1 pstate_driver=no_hwp clocksource=tsc tsc=reliable rcu_nocb_poll rcu_nocbs=2-3 nohz_full=2-3 nmi_watchdog=0 nosoftlockup nosmap audit=0 irqaffinity=0,1 isolcpus=2-3 console=tty1 console=ttyS0,115200" 
 * 关闭 GRUB_TIMEOUT_STYLE选项 
 * GRUB_TIMEOUT值更为10，代表等待10秒钟 
 
 不要忘记运行update-grub配置更新，使新GRUB_CMDLINE_LINUX生效。\
-在本例中，cpu1将被配置为隔离态，保留给后续的时延测试程序专用。'isolcpus=1' 被添加到了GRUB_CMDLINE_LINUX里。相应的在后续"run_latency.sh"的脚本内，'taskset'命令指定了时延测试程序运行于cpu1.
+在本例中，core2,3将被配置为隔离态，保留给后续的时延测试程序专用。相应的在后续"run_latency.sh"的脚本内，'taskset'命令指定了时延测试程序运行于core2 或者core3.
 
   ```
-  sudo nano /etc/default/grub
   sudo update-grub
   ```
 
@@ -129,7 +133,7 @@ $ dmesg | grep -i xenomai
                *** RTnet for Xenomai v3.1 ***
 ```
 
-## 6. 测试工具安装 (kernel 4.19.x)
+## 6. 测试工具安装 (on kernel 4.19.x)
 从xenomai.org下载'xenomai-3.1.tar.bz2'软件压缩包，完成配置、编译及程序安装过程。时延测试程序'latency'将被安装在'/opt/xenomai-3.1/bin'子目录中。
 
   ```
